@@ -28,13 +28,16 @@ ROMEO_SOLILOQUY = """
 
 
 def compute_ngrams(tokens, n=2):
-    """Returns an n-gram dictionary based on the provided list of tokens."""
+    
     ngrams_dict = {}
     for i in range (len(tokens) - n + 1):
+        #Assigns key to whatever i goes to in token
         key = tokens[i]
         value_tuple = tuple(tokens[i+1 : i+n])
+        #Checks to see if it is new
         if key not in ngrams_dict:
             ngrams_dict[key] = []
+        #It adds to the key
         ngrams_dict[key].append(value_tuple)
     return ngrams_dict
 
@@ -44,31 +47,31 @@ def compute_ngrams(tokens, n=2):
 
 
 def gen_passage(ngram_dict, length):
-    """Generates a passage of text of a given token count from an n-gram dictionary."""
+    
     if length <= 0:
         return []
     
-    # Step 1: Select a random start token
+    #Select a random start token
     current_token = random.choice(sorted(ngram_dict.keys()))
     passage = [current_token]
     
-    # Continue until we reach the desired token count length
+    # Continue until it reaches the count length
     while len(passage) < length:
-        # Step 2: If current token is a key, pick a random tuple from its list
+        #If current token is a key, pick a random tuple from its list
         if current_token in ngram_dict:
             chosen_tuple = random.choice(ngram_dict[current_token])
         else:
-            # Step 3: Otherwise, pick a new random key and append it first
+            #Otherwise, pick a new random key and append it first
             current_token = random.choice(sorted(ngram_dict.keys()))
             passage.append(current_token)
             chosen_tuple = random.choice(ngram_dict[current_token])
             
-        # Append the elements of the chosen tuple to the passage
+        #Append the elements of the chosen tuple to the passage
         for token in chosen_tuple:
             passage.append(token)
             
-        # The last token of the tuple is the new current token
+        #The last token of the tuple is the new current token
         current_token = chosen_tuple[-1]
         
-    # Trim the passage if it exceeded the requested token count length
+    #Trim the passage if it exceeded the requested token count length
     return " ".join(passage[:length])
